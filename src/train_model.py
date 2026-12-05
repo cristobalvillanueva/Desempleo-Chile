@@ -228,7 +228,6 @@ def generar_serie_historica_y_comparativas(
     })
     df_hist["error_pp"] = np.round(df_hist["tasa_desempleo"] - df_hist["tasa_modelo"], 2)
 
-    # Anexamos proyección futura
     df_proy_unida = pd.DataFrame({
         "fecha": df_proy["fecha"],
         "tasa_desempleo": np.nan,
@@ -238,7 +237,6 @@ def generar_serie_historica_y_comparativas(
     })
     df_unificado = pd.concat([df_hist, df_proy_unida], ignore_index=True)
 
-    # Comparativas sobre datos reales observados
     df_real = df_feat[["fecha", "tasa_desempleo"]].copy().sort_values("fecha").reset_index(drop=True)
     ultimo_dato = df_real.iloc[-1]
     fecha_ultimo = ultimo_dato["fecha"]
@@ -267,6 +265,7 @@ def generar_serie_historica_y_comparativas(
     }])
 
     return df_unificado, df_comp
+
 
 if __name__ == "__main__":
     df_model = cargar_dataset_limpio()
@@ -350,8 +349,7 @@ if __name__ == "__main__":
     print(f"Walk-Forward Δu -> MAE: {mae_wf:.3f} pp | RMSE: {rmse_wf:.3f} pp")
     print(df_wf.to_string(index=False))
 
-
-# Paso 4: Serie histórica + proyección y comparativas clave
+    # Paso 4: Serie histórica + proyección y comparativas clave
     df_serie_hist, df_comp = generar_serie_historica_y_comparativas(
         df_feat,
         df_proy,

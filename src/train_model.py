@@ -356,6 +356,7 @@ if __name__ == "__main__":
         mejor_alpha=mejor_alpha,
         horizonte_test=horizonte_test,
     )
+
     out_hist = BASE_DIR / "data" / "processed" / "serie_historica_modelo.csv"
     out_comp = BASE_DIR / "data" / "processed" / "comparativas_desempleo.csv"
     df_serie_hist.to_csv(out_hist, index=False)
